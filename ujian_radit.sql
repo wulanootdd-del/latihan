@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.1.1
+-- version 5.2.1
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 01, 2026 at 11:01 AM
--- Server version: 10.4.21-MariaDB
--- PHP Version: 7.3.31
+-- Waktu pembuatan: 01 Des 2026 pada 17.05
+-- Versi server: 10.4.32-MariaDB
+-- Versi PHP: 8.2.12
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,21 +20,24 @@ SET time_zone = "+00:00";
 --
 -- Database: `ujian_radit`
 --
+CREATE DATABASE IF NOT EXISTS `ujian_radit` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE `ujian_radit`;
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `kategori_kelompok`
+-- Struktur dari tabel `kategori_kelompok`
 --
 
+DROP TABLE IF EXISTS `kategori_kelompok`;
 CREATE TABLE `kategori_kelompok` (
   `no` int(5) NOT NULL,
   `kode` varchar(10) DEFAULT NULL,
   `kompetensi` varchar(20) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `kategori_kelompok`
+-- Dumping data untuk tabel `kategori_kelompok`
 --
 
 INSERT INTO `kategori_kelompok` (`no`, `kode`, `kompetensi`) VALUES
@@ -46,18 +49,19 @@ INSERT INTO `kategori_kelompok` (`no`, `kode`, `kompetensi`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `login_user`
+-- Struktur dari tabel `login_user`
 --
 
+DROP TABLE IF EXISTS `login_user`;
 CREATE TABLE `login_user` (
   `no` int(5) NOT NULL,
   `user` varchar(50) DEFAULT NULL,
   `password` text DEFAULT NULL,
   `status` int(1) DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `login_user`
+-- Dumping data untuk tabel `login_user`
 --
 
 INSERT INTO `login_user` (`no`, `user`, `password`, `status`) VALUES
@@ -66,9 +70,10 @@ INSERT INTO `login_user` (`no`, `user`, `password`, `status`) VALUES
 -- --------------------------------------------------------
 
 --
--- Table structure for table `nama_kelas`
+-- Struktur dari tabel `nama_kelas`
 --
 
+DROP TABLE IF EXISTS `nama_kelas`;
 CREATE TABLE `nama_kelas` (
   `no` int(5) NOT NULL,
   `kode` varchar(10) DEFAULT NULL,
@@ -77,10 +82,10 @@ CREATE TABLE `nama_kelas` (
   `nama` varchar(50) DEFAULT NULL,
   `tahun_angkatan` int(5) DEFAULT NULL,
   `file_foto` text DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
--- Dumping data for table `nama_kelas`
+-- Dumping data untuk tabel `nama_kelas`
 --
 
 INSERT INTO `nama_kelas` (`no`, `kode`, `kompetensi`, `nis`, `nama`, `tahun_angkatan`, `file_foto`) VALUES
@@ -89,56 +94,51 @@ INSERT INTO `nama_kelas` (`no`, `kode`, `kompetensi`, `nis`, `nama`, `tahun_angk
 (3, 'k02', 'TKJ', '1002001', 'Dani', 2024, 'gb2.jpg'),
 (4, 'k03', 'RPL', '1002001', 'Suhendi', 2024, 'gb3.jpg'),
 (5, 'k01', 'SIJA', '10260008', 'Radhitya Javas Permana', 2026, 'radit.jpg'),
-(6, '', '', '', '', 0, ''),
-(7, '', '', '', '', 0, ''),
-(8, '', '', '', '', 0, ''),
-(9, '', '', '', '', 0, ''),
-(10, '', '', '', '', 0, ''),
-(11, '', '', '', '', 0, '');
+(12, 'k01', 'SIJA', '123', 'Udin', 0, '');
 
 --
 -- Indexes for dumped tables
 --
 
 --
--- Indexes for table `kategori_kelompok`
+-- Indeks untuk tabel `kategori_kelompok`
 --
 ALTER TABLE `kategori_kelompok`
   ADD PRIMARY KEY (`no`);
 
 --
--- Indexes for table `login_user`
+-- Indeks untuk tabel `login_user`
 --
 ALTER TABLE `login_user`
   ADD PRIMARY KEY (`no`);
 
 --
--- Indexes for table `nama_kelas`
+-- Indeks untuk tabel `nama_kelas`
 --
 ALTER TABLE `nama_kelas`
   ADD PRIMARY KEY (`no`);
 
 --
--- AUTO_INCREMENT for dumped tables
+-- AUTO_INCREMENT untuk tabel yang dibuang
 --
 
 --
--- AUTO_INCREMENT for table `kategori_kelompok`
+-- AUTO_INCREMENT untuk tabel `kategori_kelompok`
 --
 ALTER TABLE `kategori_kelompok`
   MODIFY `no` int(5) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
--- AUTO_INCREMENT for table `login_user`
+-- AUTO_INCREMENT untuk tabel `login_user`
 --
 ALTER TABLE `login_user`
   MODIFY `no` int(5) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
--- AUTO_INCREMENT for table `nama_kelas`
+-- AUTO_INCREMENT untuk tabel `nama_kelas`
 --
 ALTER TABLE `nama_kelas`
-  MODIFY `no` int(5) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `no` int(5) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
